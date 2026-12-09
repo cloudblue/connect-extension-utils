@@ -6,10 +6,14 @@ from fastapi import Depends
 from sqlalchemy import create_engine
 from sqlalchemy.engine.base import Engine
 from sqlalchemy.exc import DontWrapMixin
-from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.orm import Session, sessionmaker
 
 from connect.eaas.core.inject.common import get_config
+
+try:
+    from sqlalchemy.orm import declarative_base
+except ImportError:  # SQLAlchemy 1.3
+    from sqlalchemy.ext.declarative import declarative_base
 
 _MAX_RETRIES = 1000
 _ENGINE = None
