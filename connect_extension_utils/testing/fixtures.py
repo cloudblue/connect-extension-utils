@@ -18,8 +18,11 @@ def connection(request, engine):
     connection = engine.connect()
 
     def teardown():
-        Model.metadata.drop_all()
+        # Closing rolls back whatever the test left open. The drop then gets a transaction
+        # of its own, because SQLAlchemy 2 doesn't commit it otherwise.
         connection.close()
+        with engine.begin() as conn:
+            Model.metadata.drop_all(bind=conn)
 
     request.addfinalizer(teardown)
     return connection
@@ -37,7 +40,7 @@ def setup_db(connection, request):
     create_db({})
 
     def teardown():
-        Model.metadata.drop_all()
+        Model.metadata.drop_all(bind=connection)
 
     request.addfinalizer(teardown)
 
@@ -61,7 +64,9 @@ def dbsession(connection, request):
 
     def teardown():
         Session.remove()
-        transaction.rollback()
+        # On SQLAlchemy 2, a session rollback in the test already ended it.
+        if transaction.is_active:
+            transaction.rollback()
 
     request.addfinalizer(teardown)
     return session
