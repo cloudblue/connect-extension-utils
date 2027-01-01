@@ -681,18 +681,18 @@ develop = ["build", "twine"]
 
 [[package]]
 name = "flake8-broken-line"
-version = "0.6.0"
+version = "1.0.0"
 description = "Flake8 plugin to forbid backslashes for line breaks"
 optional = false
-python-versions = ">=3.7,<4.0"
+python-versions = ">=3.8,<4.0"
 groups = ["dev"]
 files = [
-    {file = "flake8-broken-line-0.6.0.tar.gz", hash = "sha256:a02268f11a18837c83c59013a36cc00fee9e17a042745cc0c9895f1c9f6acc16"},
-    {file = "flake8_broken_line-0.6.0-py3-none-any.whl", hash = "sha256:c0ab336ff7de228dbffbe56d67b3615bb21fb15f3ed0604fa7bdf9feb72d7d88"},
+    {file = "flake8_broken_line-1.0.0-py3-none-any.whl", hash = "sha256:96c964336024a5030dc536a9f6fb02aa679e2d2a6b35b80a558b5136c35832a9"},
+    {file = "flake8_broken_line-1.0.0.tar.gz", hash = "sha256:e2c6a17f8d9a129e99c1320fce89b33843e2963871025c4c2bb7b8b8d8732a85"},
 ]
 
 [package.dependencies]
-flake8 = ">=3.5,<6"
+flake8 = ">5"
 
 [[package]]
 name = "flake8-bugbear"
@@ -1973,4 +1973,4 @@ files = [
 [metadata]
 lock-version = "2.1"
 python-versions = "<4,>=3.10"
-content-hash = "fcd37fddc4ecc4e97a7e4febdb0059f27e719c8c5e612e6c4eade2e311ce0177"
+content-hash = "aaa67cee9e1eb89585cc1449dfcd7e748c699a67221639ed10c5b73e5e11204f"
